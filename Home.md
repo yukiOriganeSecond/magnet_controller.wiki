@@ -69,6 +69,10 @@ colcon build
 
 ### 1.3. Copy magnet_controller
 Please copy ```magnet_controller```to your workspace.
+```bash=
+cd ~/colcon_ws/src
+git clone https://github.com/yukiOriganeSecond/magnet_controller.git
+```
 
 Then, please compile by ```colcon```.
 
@@ -88,7 +92,32 @@ If you need, please refer the Jetson's [pin map](https://jetsonhacks.com/nvidia-
 Then, supply 24V power to magnet controller board.
 
 ## 3. Control Magnet from ROS2
+### 3.1. Use GUI
+Please open a termianal and run some codes.
+```bash=
+cd ~colcon_ws
+source /opt/ros/foxy/setup.bash
+source install/setup.bash
+ros2 launch src/magnet_controller/magnet_controller_launch.py
+```
+Then, some GUI window with "ON" and "OFF" button appears.
 
+Please check that PC, smartphone and any other electronic device are NOT near the magnet.
+If you check it, please push "ON" button.
+
+Then the magnet will get magnetic force.
+Simultaneously, magnet_controller node say as 
+```
+[INFO] [1705339469.457417607] [magnet_controller]: Receive topic: 'ON'
+```
+
+If you want to stop magnet, push "OFF" button.
+```bash
+ros2 topic pub /magnet_enable std_msgs/msg/String "{data: 'OFF'}"
+```
+Then, magnetic force will disappear (or get weak).
+
+### 3.2. Use Command line
 Please open a termianal and run some codes.
 ```bash=
 cd ~colcon_ws
@@ -99,7 +128,7 @@ ros2 run magnet_controller controller
 
 Then, some message like bellow will be emarging on your terminal.
 ```bash!
-[INFO] [1705339469.457417607] [magnet_controller]: Receive topic: 'OFF', Feedback result: 'ON'
+[INFO] [1705339469.457417607] [magnet_controller]: Receive topic: 'OFF'
 ```
 
 After that, please open another terminal and run commands.
@@ -117,7 +146,7 @@ ros2 topic pub /magnet_enable std_msgs/msg/String "{data: 'ON'}"
 Then the magnet will get magnetic force.
 Simultaneously, magnet_controller node say as 
 ```
-[INFO] [1705339469.457417607] [magnet_controller]: Receive topic: 'ON', Feedback result: 'ON'
+[INFO] [1705339469.457417607] [magnet_controller]: Receive topic: 'ON'
 ```
 If you want to stop magnet, change the message of topic.
 ```bash
@@ -125,9 +154,10 @@ ros2 topic pub /magnet_enable std_msgs/msg/String "{data: 'OFF'}"
 ```
 Then, magnetic force will disappear (or get weak).
 
-Now, magnet controller say that ```Feedback result: `ON` ```. 
+~~Now, magnet controller say that ```Feedback result: `ON` ```. 
 But this message **does NOT make sense**. This issue is to be modified in future.
-Jetson do not receive any feedback from the board.
+Jetson do not receive any feedback from the board.~~
+This message is commented out now.
 
 ## 4. Troubleshooting
 ### 4.1. ament_error
