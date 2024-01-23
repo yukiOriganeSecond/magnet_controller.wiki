@@ -67,7 +67,15 @@ cd ~colcon_ws/
 colcon build
 ```
 
-### 1.3. Copy magnet_controller
+### 1.3. Install qt5
+Some GUI tools uses qt5 (validated by qt 5.12.8).
+
+Please install qt5.
+```bash
+sudo apt-get install qt5-default
+```
+
+### 1.4. Copy magnet_controller
 Please copy ```magnet_controller```to your workspace.
 ```bash=
 cd ~/colcon_ws/src
